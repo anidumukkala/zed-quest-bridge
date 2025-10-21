@@ -1,0 +1,24 @@
+# MediaMTX configuration tailored for receiving the ZED Explorer RTP feed
+# on UDP/30000 and rebroadcasting it via WebRTC.
+
+logLevel: info
+
+api: yes
+metrics: yes
+
+webrtc:
+  # Allow embedding the player UI from any origin (adjust for production).
+  allowOrigin: "*"
+  # Provide a public STUN server so browsers can discover their public candidates.
+  iceServers:
+    - urls:
+        - stun:stun.l.google.com:19302
+
+paths:
+  zed:
+    source: udp://:30000
+    sourceProtocol: udp
+    sourceOnDemand: no
+    overridePublisher: yes
+    # H264 is the expected codec from the ZED Explorer RTP output.
+    # If audio is present, MediaMTX will remultiplex it for WebRTC automatically.
